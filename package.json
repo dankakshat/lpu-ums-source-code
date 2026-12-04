@@ -1,0 +1,29 @@
+{
+  "name": "lpu-ums-replica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack replica of LPU University Management System (ums.lpu.in) built from scratch with React, Vite, TypeScript, Express, and Node SQLite.",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c yellow,cyan \"node --no-warnings server/index.js\" \"vite --config client/vite.config.ts\"",
+    "dev:server": "node --no-warnings server/index.js",
+    "dev:client": "vite --config client/vite.config.ts",
+    "build": "tsc -p client/tsconfig.json --noEmit && vite build --config client/vite.config.ts",
+    "start": "node --no-warnings server/index.js",
+    "test": "node --no-warnings server/test-e2e.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

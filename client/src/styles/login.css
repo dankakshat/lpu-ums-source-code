@@ -1,0 +1,466 @@
+/* Replica of https://ums.lpu.in/lpuums/ split-screen login page */
+.ums-login-shell {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #fbf1f1;
+}
+
+/* Left 50% showcase carousel */
+.ums-login-banner {
+  width: 50%;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #172030;
+  color: #ffffff;
+}
+
+.ums-carousel-slide {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 44px 32px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.ums-carousel-slide.slide-sustainability {
+  background: radial-gradient(circle at 80% 35%, #2b4c7e 0%, #152238 58%, #0f172a 100%);
+}
+
+.ums-carousel-slide.slide-accreditation {
+  background: radial-gradient(circle at 75% 30%, #3d2c1e 0%, #1d2432 62%, #111827 100%);
+}
+
+.ums-angled-orange {
+  position: absolute;
+  top: -10%;
+  left: -12%;
+  width: 68%;
+  height: 120%;
+  background: linear-gradient(155deg, #f78c30 0%, #ea580c 60%, #c2410c 100%);
+  transform: skewX(-11deg);
+  opacity: 0.94;
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+.ums-slide-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ums-carousel-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ums-back-gateway-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.ums-back-gateway-pill:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.ums-carousel-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.28);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.ums-carousel-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.ums-carousel-dot.active {
+  width: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.ums-hero-headline-wrap {
+  max-width: 440px;
+  margin-top: 24px;
+}
+
+.ums-hero-eyebrow {
+  display: inline-block;
+  background: rgba(15, 23, 42, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.ums-hero-title {
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: clamp(26px, 2.5vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 18px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.ums-rank-cards {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.ums-rank-badge {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 10px;
+  padding: 12px 16px;
+  min-width: 155px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.ums-rank-number {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: #e05d0c;
+  line-height: 1;
+}
+
+.ums-rank-caption {
+  font-size: 11px;
+  font-weight: 600;
+  color: #374151;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+.ums-hero-subnote {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.94);
+  margin: 0;
+}
+
+.ums-campus-silhouette {
+  position: absolute;
+  right: 14px;
+  bottom: 66px;
+  width: 260px;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ums-benchmark-strip {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Right 50% login panel */
+.ums-login-form-pane {
+  width: 50%;
+  min-height: 100vh;
+  background-color: #fbf1f1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
+}
+
+.ums-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.ums-login-card {
+  width: 100%;
+  max-width: 550px;
+  background: #ffffff;
+  border-radius: 5px;
+  padding: 52px 56px 46px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.11);
+}
+
+.ums-login-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.ums-login-header-row h3 {
+  font-size: 25px;
+  font-weight: 400;
+  color: #040404;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.ums-office-select {
+  flex: 1;
+  max-width: 285px;
+  background-color: #fbf1f1;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #535353;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.ums-office-select:focus {
+  border-color: #f78c30;
+}
+
+.ums-input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.ums-input-field {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #fbf1f1;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 15px 50px 15px 24px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #222222;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ums-input-field:focus {
+  border-color: #f78c30;
+  background-color: #fff8f8;
+}
+
+.ums-input-field::placeholder {
+  color: #777777;
+}
+
+.ums-input-icon {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #2c2c2c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.ums-input-icon.clickable {
+  cursor: pointer;
+}
+
+.ums-login-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 5px;
+  margin-bottom: 18px;
+}
+
+.ums-login-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 5px;
+  margin-bottom: 18px;
+}
+
+.ums-submit-btn {
+  width: 100%;
+  height: 55px;
+  border-radius: 50px;
+  border: none;
+  background-color: #f78c30;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  margin-top: 6px;
+}
+
+.ums-submit-btn:hover:not(:disabled) {
+  background-color: #e0781f;
+}
+
+.ums-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.ums-forgot-wrap {
+  text-align: center;
+  margin-top: 22px;
+}
+
+.ums-forgot-link {
+  color: #000000;
+  font-weight: 700;
+  font-size: 14.5px;
+  text-decoration: none;
+}
+
+.ums-forgot-link:hover {
+  text-decoration: underline;
+  color: #e0781f;
+}
+
+.ums-demo-accounts-box {
+  margin-top: 22px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #fff8f2;
+  border: 1px dashed #f78c30;
+}
+
+.ums-demo-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #9a3412;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.ums-demo-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ums-demo-pill {
+  background: #ffffff;
+  border: 1px solid #fed7aa;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #7c2d12;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ums-demo-pill:hover {
+  background: #f78c30;
+  color: #ffffff;
+  border-color: #f78c30;
+}
+
+.ums-student-mail-footer {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #373737;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ums-student-mail-footer:hover {
+  color: #e0781f;
+}
+
+@media (max-width: 992px) {
+  .ums-login-banner {
+    display: none;
+  }
+
+  .ums-login-form-pane {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .ums-login-card {
+    padding: 40px 26px;
+  }
+
+  .ums-login-header-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .ums-office-select {
+    max-width: 100%;
+  }
+}
